@@ -1,0 +1,32 @@
+{
+  "name": "@m0l1bd3n/mint-rpc",
+  "version": "0.1.0-beta.2",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/contract.js",
+    "./client": "./dist/client.js",
+    "./server": "./dist/server.js",
+    "./webview": "./dist/webview.js"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "repository": "https://github.com/m0l1bd3n/mint-rpc.git",
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@mint-sdk/types-client": "1.1.1",
+    "@mint-sdk/types-server": "1.1.1",
+    "@mint-sdk/types-shared": "1.1.1",
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "@mint-sdk/types-shared": "^1.1.1"
+  }
+}

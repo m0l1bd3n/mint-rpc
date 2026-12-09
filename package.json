@@ -1,6 +1,6 @@
 {
   "name": "@m0l1bd3n/mint-rpc",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "type": "module",
   "files": [
     "dist"
@@ -12,10 +12,13 @@
     "./webview": "./dist/webview.js"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
-  "repository": "https://github.com/m0l1bd3n/mint-rpc.git",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m0l1bd3n/mint-rpc.git"
+  },
   "scripts": {
     "build": "tsc",
     "prepack": "npm run build"
@@ -28,5 +31,6 @@
   },
   "peerDependencies": {
     "@mint-sdk/types-shared": "^1.1.1"
-  }
+  },
+  "license": "MIT"
 }

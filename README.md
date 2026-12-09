@@ -5,18 +5,12 @@ The WebView adapter supports bidirectional, JSON-based calls scoped to one view.
 
 ## Install
 
-Configure your npm scope in the consuming project:
-
-```ini
-@m0l1bd3n:registry=https://npm.pkg.github.com
-```
-
-Authenticate to GitHub Packages with a token that has package read access, then
-install the version you want to use.
-
 ```sh
-npm install --save-exact @m0l1bd3n/mint-rpc@0.1.0-beta.2
+npm install --save-exact @m0l1bd3n/mint-rpc@0.1.0-beta.3
 ```
+
+The client/server, two-WebView and end-to-end HUD scenarios were verified on
+MiNT Multiplayer 1.1.1 with the beta.2 build.
 
 ## API
 

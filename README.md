@@ -1,33 +1,38 @@
-# mint-rpc
+﻿# mint-rpc
 
-Typed RPC for MiNT Multiplayer. Server and game client calls use native MiNT RPC.
-The WebView adapter supports bidirectional, JSON-based calls scoped to one view.
+Typed RPC for MiNT Multiplayer. Call procedures between server and game client using native MiNT RPC, or between the game client and a specific CEF WebView.
+
+[English guide](docs/en.md) · [Руководство на русском](docs/ru.md) · [npm package](https://www.npmjs.com/package/@m0l1bd3n/mint-rpc)
 
 ## Install
 
 ```sh
-npm install --save-exact @m0l1bd3n/mint-rpc@0.1.0-beta.3
+npm install @m0l1bd3n/mint-rpc@beta
 ```
 
-The client/server, two-WebView and end-to-end HUD scenarios were verified on
-MiNT Multiplayer 1.1.1 with the beta.2 build.
+## Quick start
 
-## API
+Define a shared contract, register a server handler and call it from the game client. The [English guide](docs/en.md#shared-contract) includes the complete contract and a working CEF-to-server HUD example.
 
-- `@m0l1bd3n/mint-rpc` exports `defineContract` for native RPC.
-- `@m0l1bd3n/mint-rpc/server` and `/client` export `createServer` and
-  `createClient`. A shared contract describes each direction and validates
-  arguments and results. `handle` returns an unsubscribe function.
-- `@m0l1bd3n/mint-rpc/webview` exports `createWebViewClient` and
-  `createWebViewBrowser`. Pass the view or browser bridge and the runtime clock.
-  Wait for page readiness, use one endpoint per namespace and view, and dispose
-  it when the page or view is closed. Establish readiness again after reload.
+```ts
+// Server
+const rpc = createServer(resourceName, gameContract);
+rpc.handle('getOnline', () => mint.Player.count);
 
-When bundling a MiNT resource, include this package in the resource bundle and
-leave native modules such as `mint-client`, `mint-server` and `mint-shared`
-external.
+// Game client
+const rpc = createClient(resourceName, gameContract);
+const count = await rpc.call('getOnline'); // number
+```
 
-## Build
+| Route | Register | Call |
+| --- | --- | --- |
+| Game client → server | `server.handle(method, handler)` | `client.call(method, ...args)` |
+| Server → game client | `client.handle(method, handler)` | `server.call(player, method, ...args)` |
+| Game client ↔ CEF | `endpoint.handle(method, handler)` | `endpoint.call(method, ...args)` |
+
+Contracts describe each direction, parse incoming arguments and validate results. WebView endpoints are scoped to one window. See the guides for bundling and cleanup.
+
+## Build from source
 
 ```sh
 npm ci
